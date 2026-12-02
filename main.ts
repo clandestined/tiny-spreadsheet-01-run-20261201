@@ -12,12 +12,12 @@ const k=v=>typeof v=='number'?0:typeof v=='string'?1:2;
 const o=(a,b)=>{if(a===null)a=[0,'',false][k(b)];if(b===null)b=[0,'',false][k(a)];const x=k(a),z=k(b);if(x-z)return x-z;if(x==1)a=a.toLowerCase(),b=b.toLowerCase();return(a>b)-(a<b)};
 const F=x=>isFinite(x)?x:_5,g=(a,l,h)=>a.length>=l&&a.length<=h,m1=Math.min,m2=Math.max;
 function W(x){x+='';const c=new Map,d=[];for(const l of x.split('\n'))if(l){const[r,s]=l.split('\t'),[a,b]=A(r),h={c:a,r:b,ref:r,f:s[0]=='='};if(h.f){h.a=G(s.slice(1));d.push(h)}else h.v=s[0]=="'"?s.slice(1):s==T1?true:s==F1?false:/^-?[\d.]+$/.test(s)?+s:s;c.set(b*32+a,h)}
-const V=(a,b)=>{const h=c.get(b*32+a);if(!h)return null;if(!h.f)return h.v;if(h.v!==undefined)return h.v;if(h.s)return _6;h.s=1;const v=ev(h.a);h.s=0;return h.v=v===null?0:v};
+const V=(a,b)=>{const h=c.get(b*32+a);if(!h)return null;if(!h.f)return h.v;if(h.v!==undefined)return h.v;if(h.s)return _6;h.s=1;const v=ev(h.a);h.s=0;return h.v=v??0};
 const R=q=>q[0]=='R'?q:q[0]=='r'?['R',q[1],q[2],q[1],q[2]]:null;
 const L=q=>{const o=[];for(let r=q[2];r<=q[4];r++)for(let a=q[1];a<=q[3];a++)o.push(V(a,r));return o};
-const M=a=>{const o=[];for(const x of a){const q=R(x);for(const v of q?L(q):[n(ev(x))]){if(e(v))return v;v===+v&&o.push(v)}}return o};
+const M=a=>{let o=[],f;for(const x of a){const q=R(x);for(const v of q?L(q):[n(ev(x))]){if(e(v)){if(v==_6)return v;f??=v}else v===+v&&o.push(v)}}return f||o};
 const Z=(v,l,t)=>{let p=-1;for(let i=0;i<l.length;i++){const x=l[i];if(x===null||e(x)||k(x)-k(v))continue;const q=o(x,v);if(t==0){if(q==0)return i}else if(t==1?q<=0:q>=0)p=i;else break}return p};
-const $=(a,l)=>{if(!g(a,1,2))return _0;const s=u(ev(a[0]));if(e(s))return s;const q=J(a[1]??['l',1]);if(e(q))return q;if(q<0)return _0;return l?s.slice(0,q):s.slice(s.length-q)};
+const $=(a,l)=>{if(!g(a,1,2))return _0;const s=u(ev(a[0]));if(e(s))return s;const q=J(a[1]??['l',1]);if(e(q))return q;if(q<0)return _0;return l?s.slice(0,q):q?s.slice(-q):''};
 const D2=(a,j)=>{if(!g(a,1,1))return _0;let v=n(ev(a[0]));if(e(v))return v;v-=v%1;if(v<61||v>2958465)return _5;const d=new Date((v-25569)*864e5);return[d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate()][j]};
 const J=a=>{const v=n(ev(a));return e(v)?v:v-v%1},J2=(a,l,h)=>{if(!g(a,l,h))return _0;const v=ev(a[0]);if(e(v))return v;if(v===null)return _4;const q=R(a[1]);if(!q)return _0;return[v,q]};
 const Q2=(a,r)=>{const x=M(a);return e(x)?x:r(x)},S2=x=>x.reduce((s,v)=>s+v,0);
